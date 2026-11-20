@@ -77,8 +77,17 @@ The installer:
 | Camera | Screen Audit Camera | Only if `webcam_enabled` is true. |
 | Accessibility (optional) | Screen Audit | Lets it read window titles for apps that hide them. |
 
-Grant them in **System Settings > Privacy & Security**. Because the apps are signed ad hoc,
-macOS may ask again after you rebuild.
+Grant them in **System Settings > Privacy & Security**. The build scripts sign each app with a
+fixed identity, so permissions you grant survive rebuilds and updates.
+
+If macOS keeps asking for Screen Recording even though the toggle is on (common if you installed an
+older build), reset it once and grant it again:
+
+```bash
+tccutil reset ScreenCapture io.github.screenaudit
+```
+
+Then reopen Screen Audit, click **Open System Settings**, and switch it on.
 
 ## Configure
 

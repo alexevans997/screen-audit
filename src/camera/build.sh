@@ -8,4 +8,4 @@ swiftc -O -swift-version 5 -target "$(uname -m)-apple-macosx14.0" -o "$APP/Conte
   -framework AppKit -framework AVFoundation -framework CoreImage -framework Vision
 cp Info.plist "$APP/Contents/Info.plist"
 cp "../../assets/CameraIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
-codesign --force --sign - --identifier io.github.screenaudit.camera "$APP"
+codesign --force --sign - --identifier io.github.screenaudit.camera -r="designated => identifier \"io.github.screenaudit.camera\"" "$APP"
