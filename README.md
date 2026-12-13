@@ -68,6 +68,10 @@ The installer:
 3. Installs four LaunchAgents in `~/Library/LaunchAgents` so the apps start at login and the
    main app restarts if it quits unexpectedly (a 60s watchdog).
 
+On first launch, Screen Audit shows a one-time prompt asking if you'd like to leave a Google review
+for the author's agency. Pick either button and it never appears again. It opens a link only if you
+click **Leave a review**.
+
 ## Permissions it asks for
 
 | Permission | Which app | Why |

@@ -226,6 +226,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AVAudioRecorderDelegat
             self?.applyPanelVisibility()
         }
         tick()
+        // Wait so the prompt doesn't compete with the installer and the Screen Recording request.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.maybeShowReviewPrompt() }
+    }
+
+    // One-time thank-you prompt. Shown non-modally so the capture timers keep running while it is open.
+    var reviewAlert: NSAlert?
+    let reviewDoneKey = "reviewPromptDone"
+    let reviewURL = URL(string: "https://g.page/r/CbU58cy9ZVioEAE/review")!
+
+    func maybeShowReviewPrompt() {
+        guard reviewAlert == nil, !UserDefaults.standard.bool(forKey: reviewDoneKey) else { return }
+        let a = NSAlert()
+        a.messageText = "Enjoying Screen Audit?"
+        a.informativeText = "Screen Audit is free and always will be. If it's useful to you, a quick Google review for my agency, Raging Agency, would mean a lot. Every review counts :)"
+        let review = a.addButton(withTitle: "Leave a review")
+        let later = a.addButton(withTitle: "Maybe later")
+        later.keyEquivalent = "\u{1b}"
+        review.tag = 1
+        for b in [review, later] { b.target = self; b.action = #selector(reviewPromptChoice(_:)) }
+        a.window.styleMask.remove(.closable)
+        NSApp.activate(ignoringOtherApps: true)
+        a.window.center(); a.window.makeKeyAndOrderFront(nil)
+        reviewAlert = a
+        logEvent("review_prompt_shown")
+    }
+
+    @objc func reviewPromptChoice(_ sender: NSButton) {
+        UserDefaults.standard.set(true, forKey: reviewDoneKey)
+        reviewAlert?.window.orderOut(nil)
+        reviewAlert = nil
+        if sender.tag == 1 {
+            NSWorkspace.shared.open(reviewURL)
+            logEvent("review_prompt_review")
+        } else {
+            logEvent("review_prompt_later")
+        }
     }
 
     func scheduleCaptureTimer() {
