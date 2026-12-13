@@ -238,8 +238,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AVAudioRecorderDelegat
     func maybeShowReviewPrompt() {
         guard reviewAlert == nil, !UserDefaults.standard.bool(forKey: reviewDoneKey) else { return }
         let a = NSAlert()
-        a.messageText = "Enjoying Screen Audit?"
-        a.informativeText = "Screen Audit is free and always will be. If it's useful to you, a quick Google review for my agency, Raging Agency, would mean a lot. Every review counts :)"
+        a.messageText = "Hey, Alex here 👋"
+        a.informativeText = "I built Screen Audit to keep myself honest about how I spend my time, and I'm giving it away for free. If it helps you too, a quick Google review for my agency, Raging Agency, would honestly make my day. Every review counts :)"
         let review = a.addButton(withTitle: "Leave a review")
         let later = a.addButton(withTitle: "Maybe later")
         later.keyEquivalent = "\u{1b}"
