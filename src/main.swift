@@ -246,6 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AVAudioRecorderDelegat
         review.tag = 1
         for b in [review, later] { b.target = self; b.action = #selector(reviewPromptChoice(_:)) }
         a.window.styleMask.remove(.closable)
+        a.layout() // runModal() normally does this; without it the text is clipped and hidden controls show
         NSApp.activate(ignoringOtherApps: true)
         a.window.center(); a.window.makeKeyAndOrderFront(nil)
         reviewAlert = a
